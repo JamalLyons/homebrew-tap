@@ -29,6 +29,9 @@ class Ferros < Formula
         DevToolsSecurity -status
       Editors need the absolute path to the binary for DAP:
         #{opt_bin}/ferros
+      To remove logs, caches, and saved session state before uninstalling:
+        ferros clean                  # keeps ~/.config/ferros/config.toml
+        ferros clean --include-config # also removes config.toml
     EOS
   end
 
