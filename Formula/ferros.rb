@@ -1,8 +1,8 @@
 class Ferros < Formula
   desc "Standalone source-level debugger for Rust programs on macOS"
   homepage "https://ferros.jamallyons.com"
-  url "https://github.com/JamalLyons/ferros/archive/refs/tags/0.1.0-beta.4.tar.gz"
-  sha256 "ed934c7e691f4f6c7681e07e2e62468977d09ab8e3ef910f3c837bdf0eb9cae6"
+  url "https://github.com/JamalLyons/ferros/archive/refs/tags/0.1.0.tar.gz"
+  sha256 "a2499a8cdf6d08a0947eb2b490e1fc58556366fd960528cd1d35602f214eb790"
   license "Apache-2.0"
   head "https://github.com/JamalLyons/ferros.git", branch: "trunk"
 
@@ -16,7 +16,7 @@ class Ferros < Formula
     rm "rust-toolchain.toml"
     # `ferros report` prints the commit it was built from. The release tarball has no git
     # metadata, so name the tag's commit here; the tap sync workflow rewrites it per release.
-    ENV["FERROS_GIT_COMMIT"] = build.head? ? Utils.git_head : "3468e0b6ed963acb237ff184786b61019a0a32d3"
+    ENV["FERROS_GIT_COMMIT"] = build.head? ? Utils.git_head : "186d6008a525db7d401784221098812ac63fb794"
     system "cargo", "install", *std_cargo_args(path: "crates/ferros")
 
     # macOS only lets a process debug another when it holds this entitlement. The binary is
